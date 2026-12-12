@@ -12,8 +12,36 @@ concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      clients: ${{ steps.inputs.outputs.clients }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: inputs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Always test the full matrix on schedules, dispatch and unfamiliar histories.
+          clients=true
+          if [[ -n "$BASE" && "$(git rev-parse HEAD^)" == "$BASE" ]]; then
+            if git diff --quiet --no-renames "$BASE" HEAD -- . \
+              ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)tools/upstream.py' \
+              ':(exclude).github/workflows/upstream.yml' ':(exclude).github/workflows/verify.yml'; then
+              clients=false
+            fi
+            if ! git diff --quiet "$BASE" HEAD -- tools/upstream.py .github/workflows/upstream.yml; then
+              python3 tools/upstream.py
+            fi
+          fi
+          echo "clients=$clients" >> "$GITHUB_OUTPUT"
   verify:
+    needs: scope
     uses: CommonMods/.github/.github/workflows/verify.yml@e941b031079e441c8a81a595a12475efa6919e7a
     with:
-      clients: true
+      clients: ${{ needs.scope.outputs.clients != 'false' }}
       smoke: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
