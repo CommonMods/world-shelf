@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+loader=${1:?loader required}
+game=${2:?Minecraft version required}
+shift 2
+case "$loader" in
+  forge) wrapper=./loaders/forge/gradlew ;;
+  fabric|neoforge) wrapper=./gradlew ;;
+  *) echo "Unknown loader: $loader" >&2; exit 2 ;;
+esac
+
+# Hosted runners can share a rate-limited Maven address. Retry a build once
+# after a pause, and never restart an interactive game or a test failure.
+command=("$wrapper" -p "loaders/$loader" "-Pmc=$game" "$@")
+if [[ "${GITHUB_ACTIONS:-}" != true || "$*" != build ]]; then
+  exec "${command[@]}"
+fi
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+if "${command[@]}" 2>&1 | tee "$log"; then
+  exit 0
+else
+  result=$?
+fi
+if ! grep -Fq 'Received status code 429' "$log"; then
+  exit "$result"
+fi
+echo "Dependency downloads rate limited. Retrying once in 90 seconds."
+sleep 90
+"${command[@]}"
