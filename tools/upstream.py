@@ -1,12 +1,15 @@
 """Report upstream changes without editing the build or publishing a file."""
 import json
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 import xml.etree.ElementTree as xml
 
 
 def fetch(url):
-    with urlopen(url, timeout=30) as response:
+    request = Request(url, headers={
+        "User-Agent": "CommonMods-VersionCheck/1.0 (+https://github.com/CommonMods)"
+    })
+    with urlopen(request, timeout=30) as response:
         return response.read()
 
 
