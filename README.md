@@ -6,7 +6,9 @@ Find Minecraft worlds by name, group or game version. Pin a survival world, chec
 
 [日本語](docs/ja.md) · [Português do Brasil](docs/pt-BR.md) · [Deutsch](docs/de.md) · [Español](docs/es.md) · [Français](docs/fr.md) · [简体中文](docs/zh-CN.md) · [한국어](docs/ko.md) · [Русский](docs/ru.md) · [Tiếng Việt](docs/vi.md)
 
-![World Shelf in use](docs/preview.png)
+![Finding, pinning and backing up a Minecraft world](docs/demo.gif)
+
+[View a still screenshot](docs/preview.png)
 
 ## Organize a save
 
