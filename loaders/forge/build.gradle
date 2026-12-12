@@ -1,0 +1,37 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'org.spongepowered:mixingradle:0.7.38' }
+}
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+apply plugin: 'org.spongepowered.mixin'
+apply from: '../../gradle/mod.gradle'
+
+minecraft {
+    mappings channel: 'official', version: minecraftVersion
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods {
+                "${project.modId}" { source sourceSets.main }
+            }
+        }
+    }
+}
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraftVersion}-${loaderVersion}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+mixin {
+    add sourceSets.main, "${modId}.refmap.json"
+    config "${modId}.mixins.json"
+}
+jar {
+    manifest.attributes('MixinConfigs': "${modId}.mixins.json")
+    finalizedBy 'reobfJar'
+}

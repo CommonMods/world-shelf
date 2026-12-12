@@ -1,0 +1,15 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+apply from: '../../gradle/mod.gradle'
+
+neoForge {
+    version = loaderVersion
+    runs {
+        client { client() }
+    }
+    mods {
+        "${project.modId}" { sourceSet sourceSets.main }
+    }
+}

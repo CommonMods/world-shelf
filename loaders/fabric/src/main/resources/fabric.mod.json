@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "world_shelf",
+  "version": "${modVersion}",
+  "name": "World Shelf",
+  "description": "Organize Minecraft worlds, check their size and open save folders.",
+  "authors": [
+    "CommonMods"
+  ],
+  "contact": {
+    "sources": "https://github.com/CommonMods/world-shelf",
+    "issues": "https://github.com/CommonMods/world-shelf/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "world_shelf.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "=${mc}",
+    "java": ">=${jdk}",
+    "fabric-api": "*"
+  },
+  "icon": "assets/world_shelf/icon.png"
+}

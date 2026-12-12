@@ -2,36 +2,43 @@
   "1.20.1": {
     "java": 17,
     "fabric": "0.20.1",
-    "forge": "47.4.28"
+    "forge": "47.4.28",
+    "fabricApi": "0.92.13+1.20.1"
   },
   "1.21.1": {
     "java": 21,
     "fabric": "0.20.1",
-    "neoforge": "21.1.268"
+    "neoforge": "21.1.268",
+    "fabricApi": "0.116.19+1.21.1"
   },
   "1.21.11": {
     "java": 21,
     "fabric": "0.20.1",
-    "neoforge": "21.11.48"
+    "neoforge": "21.11.48",
+    "fabricApi": "0.141.7+1.21.11"
   },
   "26.1.2": {
     "java": 25,
     "fabric": "0.20.1",
-    "neoforge": "26.1.2.130"
+    "neoforge": "26.1.2.130",
+    "fabricApi": "0.155.4+26.1.2"
   },
   "26.2": {
     "java": 25,
     "fabric": "0.20.1",
-    "neoforge": "26.2.0.95"
+    "neoforge": "26.2.0.95",
+    "fabricApi": "0.161.1+26.2"
   },
   "26.3": {
     "java": 25,
     "fabric": "0.20.1",
-    "neoforge": "26.3.0.119"
+    "neoforge": "26.3.0.119",
+    "fabricApi": "0.169.0+26.3"
   },
   "26.4": {
     "java": 25,
     "fabric": "0.20.1",
-    "neoforge": "26.4.0.21-beta"
+    "neoforge": "26.4.0.21-beta",
+    "fabricApi": "0.169.3+26.4"
   }
 }
