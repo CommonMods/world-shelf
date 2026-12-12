@@ -45,6 +45,9 @@ tasks.withType(JavaCompile).configureEach {
 processResources {
     dependsOn overlay
     def values = metadata + [mc: mc, jdk: target.java, loader: target[loader]]
+    if (loader == 'neoforge') {
+        values.iconKey = mc.startsWith('26.') ? 'iconFile' : 'logoFile'
+    }
     inputs.properties values
     filesMatching(['fabric.mod.json', 'META-INF/*.toml']) { expand values }
     if (loader == 'forge') {

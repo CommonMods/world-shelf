@@ -4,7 +4,7 @@ license="MIT"
 issueTrackerURL="https://github.com/CommonMods/world-shelf/issues"
 
 [[mods]]
-logoFile="assets/world_shelf/icon.png"
+${iconKey}="assets/world_shelf/icon.png"
 modId="${modId}"
 version="${modVersion}"
 displayName="${modName}"

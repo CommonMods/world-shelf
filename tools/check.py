@@ -51,6 +51,10 @@ def check_jar(mod, loader, mc):
         for hook in hooks["client"]:
             require((hooks["package"] + "." + hook).replace(".", "/") + ".class" in names,
                     "Missing mixin class " + hook)
+        if loader == "neoforge":
+            icon_key = "iconFile" if mc.startswith("26.") else "logoFile"
+            icon = f"assets/{mod}/icon.png"
+            require(f'{icon_key}="{icon}"' in text and icon in names, "Wrong NeoForge icon metadata")
         if loader == "forge":
             require(json.loads(archive.read("pack.mcmeta"))["pack"]["pack_format"] == 15,
                     "Forge 1.20.1 requires resource pack format 15")
@@ -69,7 +73,10 @@ def main():
     for mc, target in targets.items():
         for loader in ("fabric", "forge", "neoforge"):
             if loader in target:
-                jdks = list(dict.fromkeys([target["java"], 21 if loader == "forge" else 25]))
+                # ModDevGradle downloads game assets using Java 21 even for Java 25 games.
+                jdks = [21, 25] if loader == "neoforge" else list(
+                    dict.fromkeys([target["java"], 21 if loader == "forge" else 25])
+                )
                 matrix.append({"loader": loader, "mc": mc, "jdk": "\n".join(map(str, jdks))})
     require(matrix, "No target clients configured")
     print("matrix=" + json.dumps(matrix))
