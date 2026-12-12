@@ -98,7 +98,7 @@ public final class ShelfScreen extends ShelfBackground {
         }, IO).thenCompose(result -> result).whenCompleteAsync((summaries, error) -> {
             loading = false;
             if (error != null) {
-                status.setMessage(text("read_error"));
+                center(status, text("read_error"));
                 return;
             }
             worlds = summaries.stream().map(s -> new World(s.getLevelId(), s.getLevelName(),
@@ -113,7 +113,7 @@ public final class ShelfScreen extends ShelfBackground {
         List<World> filtered = ready ? index.search(worlds, query, alphabetical) : List.of();
         int pages = ready ? Math.max(1, (filtered.size() + rows.size() - 1) / rows.size()) : 1;
         page = Math.min(Math.max(0, page), pages - 1);
-        pageText.setMessage(Component.literal((page + 1) + " / " + pages));
+        center(pageText, Component.literal((page + 1) + " / " + pages));
         previous.active = page > 0;
         next.active = page + 1 < pages;
         sort.setMessage(text(alphabetical ? "name" : "recent"));
@@ -130,7 +130,7 @@ public final class ShelfScreen extends ShelfBackground {
             button.setMessage(Component.literal(font.plainSubstrByWidth(label, span - 12)));
             button.setTooltip(Tooltip.create(Component.literal(label + "\n" + world.id())));
         }
-        if (loaded) status.setMessage(filtered.isEmpty() ? text("empty") : Component.empty());
+        if (loaded) center(status, filtered.isEmpty() ? text("empty") : Component.empty());
     }
 
     private void choose(int row) {
@@ -160,13 +160,13 @@ public final class ShelfScreen extends ShelfBackground {
             try {
                 Path dir = WorldFiles.world(saves, id);
                 Navigation.openFolder(dir);
-            } catch (Exception error) { status.setMessage(text("open_error")); }
+            } catch (Exception error) { center(status, text("open_error")); }
         });
         Button archive = button(left, 112, half, text("backup"), () -> backup(world));
         archive.active = !world.locked() && !busy;
         button(right, 112, half, text("backups"), () -> {
             try { Navigation.openFolder(backups); }
-            catch (Exception error) { status.setMessage(text("open_error")); }
+            catch (Exception error) { center(status, text("open_error")); }
         });
         status = label(134, busy ? text("working") : world.locked() ? text("locked") : Component.empty());
         button(left + span / 2 - 50, height - 24, 100, CommonComponents.GUI_BACK, this::onClose);
@@ -174,9 +174,9 @@ public final class ShelfScreen extends ShelfBackground {
             try {
                 long bytes = WorldFiles.size(saves, id);
                 String sizeText = String.format(Locale.ROOT, "%.1f MiB", bytes / 1048576.0);
-                minecraft.execute(() -> size.setMessage(Component.literal(sizeText)));
+                minecraft.execute(() -> center(size, Component.literal(sizeText)));
             } catch (IOException error) {
-                minecraft.execute(() -> size.setMessage(text("read_error")));
+                minecraft.execute(() -> center(size, text("read_error")));
             }
         });
     }
@@ -185,10 +185,10 @@ public final class ShelfScreen extends ShelfBackground {
         String id = selected.id();
         try {
             index.update(id, pin, group.getValue(), index.lastBackup(id));
-            status.setMessage(text("saved"));
+            center(status, text("saved"));
             return true;
         } catch (IOException error) {
-            status.setMessage(text("write_error"));
+            center(status, text("write_error"));
             return false;
         }
     }
@@ -218,7 +218,7 @@ public final class ShelfScreen extends ShelfBackground {
             } catch (IOException error) { message = text("write_error"); }
         }
         if (selected != null) init();
-        status.setMessage(message);
+        center(status, message);
     }
 
     private Button button(int x, int y, int width, Component label, Runnable action) {
@@ -226,7 +226,19 @@ public final class ShelfScreen extends ShelfBackground {
     }
 
     private StringWidget label(int y, Component message) {
-        return addRenderableWidget(new StringWidget(left, y, span, 16, message, font));
+        StringWidget label = addRenderableWidget(new StringWidget(left, y, span, 16, message, font));
+        center(label, message);
+        return label;
+    }
+
+    private void center(StringWidget label, Component message) {
+        // The page counter sits between the two arrows and Done.
+        int start = label == pageText ? left + 56 : left;
+        int available = label == pageText ? span - 152 : span;
+        int measured = Math.min(available, font.width(message));
+        label.setMessage(message);
+        label.setWidth(measured);
+        label.setX(start + (available - measured) / 2);
     }
 
     @Override
