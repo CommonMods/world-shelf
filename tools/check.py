@@ -52,6 +52,8 @@ def check_jar(mod, loader, mc):
             require((hooks["package"] + "." + hook).replace(".", "/") + ".class" in names,
                     "Missing mixin class " + hook)
         if loader == "forge":
+            require(json.loads(archive.read("pack.mcmeta"))["pack"]["pack_format"] == 15,
+                    "Forge 1.20.1 requires resource pack format 15")
             require(hooks["refmap"] in names, "Missing Forge refmap")
 
 
