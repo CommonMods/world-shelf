@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       clients: ${{ steps.inputs.outputs.clients }}
+      smoke: ${{ steps.inputs.outputs.smoke }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -30,18 +31,22 @@ jobs:
           clients=true
           if [[ -n "$BASE" && "$(git rev-parse HEAD^)" == "$BASE" ]]; then
             if git diff --quiet --no-renames "$BASE" HEAD -- . \
-              ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)tools/upstream.py' \
+              ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)tools/upstream.py' ':(exclude)tools/test_upstream.py' \
               ':(exclude).github/workflows/upstream.yml' ':(exclude).github/workflows/verify.yml'; then
               clients=false
             fi
-            if ! git diff --quiet "$BASE" HEAD -- tools/upstream.py .github/workflows/upstream.yml; then
+            if ! git diff --quiet "$BASE" HEAD -- tools/upstream.py tools/test_upstream.py .github/workflows/upstream.yml; then
+              python3 -B tools/test_upstream.py
               python3 tools/upstream.py
+            fi
+            if [[ "$GITHUB_EVENT_NAME" == pull_request ]] && ! git diff --quiet "$BASE" HEAD -- versions/targets.json; then
+              echo "smoke=true" >> "$GITHUB_OUTPUT"
             fi
           fi
           echo "clients=$clients" >> "$GITHUB_OUTPUT"
   verify:
     needs: scope
-    uses: CommonMods/.github/.github/workflows/verify.yml@e941b031079e441c8a81a595a12475efa6919e7a
+    uses: CommonMods/.github/.github/workflows/verify.yml@c58bd47fd24a3707a88874112fbecd1363c3c0e3
     with:
       clients: ${{ needs.scope.outputs.clients != 'false' }}
-      smoke: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+      smoke: ${{ needs.scope.outputs.smoke == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
