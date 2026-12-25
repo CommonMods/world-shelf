@@ -14,7 +14,7 @@
 
 개발 중이며 아직 배포 파일이 없습니다. 클라이언트에 설치하세요. Fabric을 사용한다면 게임 버전에 맞는 Fabric API도 설치하세요.
 
-Minecraft Java Edition 1.20.1 (Fabric, Forge) · 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 (Fabric, NeoForge)
+Minecraft Java Edition 1.20.1 (Fabric, Forge) · 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 (Fabric, NeoForge)
 
 [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) · [Gradle](testing.md)
 

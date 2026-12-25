@@ -14,7 +14,7 @@ Feche o mundo antes de fazer o backup. O arquivo ZIP é verificado e guardado na
 
 Em desenvolvimento. Ainda não há arquivos publicados. Instale no cliente. No Fabric, use também a Fabric API da mesma versão do jogo.
 
-Minecraft Java Edition 1.20.1 (Fabric, Forge) · 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 (Fabric, NeoForge)
+Minecraft Java Edition 1.20.1 (Fabric, Forge) · 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 (Fabric, NeoForge)
 
 [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) · [Gradle](testing.md)
 

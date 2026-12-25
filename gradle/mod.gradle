@@ -20,7 +20,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(target.java as int)
 repositories { mavenCentral() }
 
 // Later adapters override individual files, leaving unaffected code shared.
-def generations = ['base', '1.21.1', '1.21.11', '26.1.2', '26.2', '26.3', '26.4']
+def generations = ['base', '1.21.1', '1.21.11', '26.1.2', '26.2', '26.3', '26.4', '26.4.1']
 def index = mc == '1.20.1' ? 0 : generations.indexOf(mc)
 if (index < 0) throw new GradleException("Missing adapter for $mc")
 def overlay = tasks.register('prepareAdapter', Sync) {
