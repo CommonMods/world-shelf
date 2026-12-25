@@ -46,7 +46,7 @@ jobs:
           echo "clients=$clients" >> "$GITHUB_OUTPUT"
   verify:
     needs: scope
-    uses: CommonMods/.github/.github/workflows/verify.yml@0f92139538ffac66034818dcfb7199195b667a5f
+    uses: CommonMods/.github/.github/workflows/verify.yml@6e2d41f56e2213a147197d5d5eb078f09050511b
     with:
       clients: ${{ needs.scope.outputs.clients != 'false' }}
       smoke: ${{ needs.scope.outputs.smoke == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
